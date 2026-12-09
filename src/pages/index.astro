@@ -1,10 +1,32 @@
 ---
+import { Icon } from 'astro-icon/components';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
-	<div class="p-5">
-		<h1 class="text-7xl mb-5">Hello</h1>
-		<p class="text-4xl">I'm Matt</p>
+	<div class="flex flex-1 justify-center items-center">
+		<div>
+			<h1 class="text-4xl text-gray-900 text-center font-[pacifico] mb-2">Hi, I'm Matt</h1>
+
+			<p class="text-base text-gray-800 text-center mb-2">Welcome to my website!</p>
+
+			<div class="flex justify-center gap-1">
+				<a href="https://github.com/matt-talda"
+				   aria-label="github"
+				   class="text-gray-800 text duration-200 hover:scale-125">
+					<Icon name="github" size={48} />
+				</a>
+				<a href="https://www.linkedin.com/in/matthew-talda"
+				   aria-label="linkedin"
+				   class="text-gray-800 text duration-200 hover:scale-125">
+					<Icon name="linkedin" size={48} />
+				</a>
+				<a href="https://github.com/matt-talda"
+				   aria-label="email"
+				   class="duration-200 hover:scale-125">
+					<Icon name="github" size={48} />
+				</a>
+			</div>
+		</div>
 	</div>
 </Layout>

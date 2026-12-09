@@ -1,33 +1,103 @@
 ---
+import { Icon } from "astro-icon/components";
 import "../styles/global.css"
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta charset="UTF-8">
+    	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Matt Talda</title>
 
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Pacifico&family=Titan+One&display=swap" rel="stylesheet">
 	</head>
-	<body>
+	<body class="flex flex-col h-screen m-0">
+		<header class="sticky top-0 z-2">
+			<div class="flex flex-row m-2">
+				<div class="p-1">
+					Matt Talda
+				</div>
+
+				<nav class="hidden sm:block ml-auto"
+					 aria-label="header-navigation">
+					<ul class="flex flex-row gap-2">
+						<li class="px-2 py-1 rounded-sm duration-100 hover:bg-gray-300 hover:scale-110"><a href="#" class="leading-none">Home</a></li>
+						<li class="px-2 py-1 rounded-sm duration-100 hover:bg-gray-300 hover:scale-110"><a href="#">About</a></li>
+						<li class="px-2 py-1 rounded-sm duration-100 hover:bg-gray-300 hover:scale-110"><a href="#">Contact</a></li>
+					</ul>
+				</nav>
+
+				<button id="hamburgerMenuButton" 
+						class="sm:hidden ml-auto group p-1 rounded-sm duration-200 hover:bg-gray-300 hover:scale-110"
+						aria-expanded="false">
+					<Icon name="menu" size={48} class={"group-aria-expanded:hidden"}/>
+					<Icon name="close" size={48} class={"hidden group-aria-expanded:block"}/>
+				</button>
+			</div>
+		</header>
+
+		<aside id="sidebarContainer"
+			   class="z-1 bg-amber-400 h-full w-full absolute transition-all duration-500 top-0 left-0 aria-hidden:translate-x-full aria-hidden:invisible"
+			   aria-hidden="true">
+			<nav class="h-full w-full" 
+				 aria-label="sidebar-navigation">
+				<ul class="h-full flex flex-1 flex-col gap-2 justify-center items-center">
+					<li class="px-2 py-1 rounded-sm duration-100 hover:bg-gray-300 hover:scale-110"><a href="#" class="leading-none">Home</a></li>
+					<li class="px-2 py-1 rounded-sm duration-100 hover:bg-gray-300 hover:scale-110"><a href="#">About</a></li>
+					<li class="px-2 py-1 rounded-sm duration-100 hover:bg-gray-300 hover:scale-110"><a href="#">Contact</a></li>
+				</ul>
+			</nav>
+		</aside>
+
 		<slot />
 	</body>
 </html>
 
 <style>
 	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
+	body {	
+		position:relative;
+		overflow-x: hidden;
 
 		font-family: "Noto Sans", sans-serif;
-	}
+		-webkit-font-smoothing: antialiased;
+  		-moz-osx-font-smoothing: grayscale;
+	},
 </style>
+
+<script>
+	import { throttle } from "../scripts/utilities";
+
+	const hamburgerMenuButton = document.getElementById('hamburgerMenuButton') as HTMLButtonElement;
+	const sidebarContainer = document.getElementById('sidebarContainer') as HTMLElement;
+	const toggleSidebar = throttle(() => {
+		const ariaExpanded = hamburgerMenuButton.ariaExpanded === "true"
+		hamburgerMenuButton.setAttribute('aria-expanded', String(!ariaExpanded))
+		sidebarContainer.setAttribute('aria-hidden', String(ariaExpanded));
+	}, 500);
+
+	hamburgerMenuButton.addEventListener('click', toggleSidebar);
+
+	/*
+	sidebarContainer.addEventListener('transitionstart', () => {
+		hamburgerMenuButton.disabled = true; 
+	});
+
+	sidebarContainer.addEventListener('transitionend', () => {
+		hamburgerMenuButton.disabled = false; 
+	});
+	*/
+
+	window.matchMedia(`(min-width: 640px)`).addEventListener('change', (e) => {
+		if (e.matches) {  
+			hamburgerMenuButton.setAttribute('aria-expanded', 'false')
+			sidebarContainer.setAttribute('aria-hidden', 'true');
+		}
+	});
+</script>
